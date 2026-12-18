@@ -1,447 +1,1460 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jerin George | Full Stack Developer (Java, Spring Boot, React)</title>
-<meta name="description" content="Jerin George is a full stack developer from Kottayam, Kerala. He builds REST APIs in Java with Spring Boot and Micronaut, React.js interfaces, and AI agents with Azure AI Foundry.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Jerin George | Software Developer</title>
+  <meta name="description" content="Portfolio of Jerin George, Software Developer specializing in Java, React, Python, backend development, and AI technologies." />
+  <meta name="keywords" content="Jerin George, Software Developer, Java Developer, React Developer, Python, Spring Boot, Micronaut, Portfolio" />
+  <meta name="author" content="Jerin George" />
+  <meta name="theme-color" content="#080b14" />
 
-<style>
-:root {
-  --bg: #0e1621;
-  --panel: #152030;
-  --line: #243448;
-  --text: #e6edf3;
-  --muted: #8d9db1;
-  --accent: #4cc2ff;
-  --warm: #f5b043;
-  --sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-}
+  <meta property="og:title" content="Jerin George | Software Developer" />
+  <meta property="og:description" content="Software Developer | Java | React | Python | AI Technologies" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jerin43575.github.io/portfolio/" />
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-body {
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
+  <style>
+    :root {
+      --bg: #080b14;
+      --surface: #101624;
+      --surface2: #141d2d;
+      --border: rgba(255,255,255,.09);
+      --text: #edf2fc;
+      --muted: #94a1b8;
+      --accent: #7c9cff;
+      --accent2: #a78bfa;
+      --green: #6ee7b7;
+      --mono: "DM Mono", monospace;
+      --sans: "DM Sans", sans-serif;
+      --max: 1120px;
+    }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
-a:focus-visible, .btn:focus-visible {
-  outline: 2px solid var(--warm);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
-/* NAV */
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-nav strong { font-weight: 600; }
-nav ul { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
-nav ul a { color: var(--muted); font-size: 0.92rem; }
-nav ul a:hover { color: var(--text); text-decoration: none; }
+    body {
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(79,110,220,.12), transparent 35%),
+        radial-gradient(ellipse at 90% 30%, rgba(130,90,220,.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-/* HERO */
-.hero {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 48px;
-  align-items: center;
-  padding: 72px 0 64px;
-}
-.hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.hero .lead {
-  color: var(--muted);
-  margin: 20px 0 28px;
-  max-width: 52ch;
-  font-size: 1.05rem;
-}
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn {
-  display: inline-block;
-  padding: 10px 18px;
-  border-radius: 6px;
-  font-weight: 500;
-  font-size: 0.95rem;
-  border: 1px solid var(--accent);
-}
-.btn:hover { text-decoration: none; }
-.btn-primary { background: var(--accent); color: #05131d; }
-.btn-primary:hover { background: #7dd3ff; }
-.btn-outline { color: var(--accent); }
-.btn-outline:hover { background: rgba(76,194,255,0.1); }
+    a { color: inherit; text-decoration: none; }
 
-/* HERO CODE BLOCK */
-.response {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-family: var(--mono);
-  font-size: 0.84rem;
-  overflow: hidden;
-}
-.response .bar {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-.response .status { color: #6ee7a0; }
-.response pre { padding: 16px; overflow-x: auto; line-height: 1.7; }
-.k { color: var(--accent); }
-.s { color: #c9d8e8; }
-.n { color: var(--warm); }
+    button { font: inherit; }
 
-/* SECTIONS */
-section { padding: 56px 0; border-top: 1px solid var(--line); }
-h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 28px; letter-spacing: -0.01em; }
-h3 { font-size: 1.08rem; font-weight: 600; }
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: auto;
+    }
 
-.about p { max-width: 68ch; color: #c5d1df; }
-.about p + p { margin-top: 14px; }
+    .mono {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: .82rem;
+      letter-spacing: .04em;
+    }
 
-/* SKILLS */
-.skills { display: grid; grid-template-columns: 170px 1fr; gap: 14px 24px; }
-.skills dt { color: var(--muted); font-size: 0.92rem; padding-top: 3px; }
-.skills dd { display: flex; flex-wrap: wrap; gap: 8px; }
-.skills dd span {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  padding: 3px 12px;
-  border-radius: 4px;
-  font-size: 0.88rem;
-}
+    .section { padding: 100px 0; }
 
-/* TIMELINE */
-.timeline { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; }
-.timeline li { position: relative; padding: 0 0 36px 28px; }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: -7px; top: 7px;
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent);
-}
-.role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
-.role .when { color: var(--muted); font-size: 0.9rem; font-family: var(--mono); }
-.company { color: var(--accent); font-size: 0.95rem; margin-bottom: 10px; }
-.timeline ul { padding-left: 18px; color: #c5d1df; }
-.timeline ul li { padding: 0 0 6px; position: static; }
-.timeline ul li::before { display: none; }
+    .section-heading { margin-bottom: 40px; }
 
-/* PROJECTS */
-.group-title { color: var(--muted); font-size: 0.95rem; font-weight: 500; margin: 36px 0 14px; }
-.group-title:first-of-type { margin-top: 0; }
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-.project {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-}
-.project header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
-.project p { color: #c5d1df; font-size: 0.94rem; flex: 1; }
-.project .stack { color: var(--muted); font-family: var(--mono); font-size: 0.78rem; margin-top: 14px; }
-.project .link { margin-top: 14px; font-size: 0.92rem; }
-.badge {
-  background: var(--warm);
-  color: #1c1300;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 20px;
-  white-space: nowrap;
-}
+    .section-heading h2 {
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      letter-spacing: -.055em;
+      margin-top: 10px;
+    }
 
-/* EDUCATION */
-.edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
-.edu-grid p { color: #c5d1df; font-size: 0.95rem; }
-.edu-grid .meta { color: var(--muted); font-size: 0.88rem; }
-.edu-grid ul { list-style: none; margin-top: 6px; }
-.edu-grid li { color: #c5d1df; font-size: 0.95rem; padding: 3px 0; }
+    .section-heading p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-top: 10px;
+    }
 
-/* CONTACT */
-.contact ul { list-style: none; }
-.contact li { padding: 6px 0; }
-.contact i { width: 26px; color: var(--accent); }
-.contact .note { color: var(--muted); max-width: 52ch; margin-bottom: 20px; }
+    .accent { color: var(--accent); }
 
-footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 0.88rem; }
+    /* Navigation */
 
-@media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; padding-top: 48px; }
-  .skills { grid-template-columns: 1fr; gap: 6px; }
-  .skills dd { margin-bottom: 14px; }
-}
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,11,20,.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-</style>
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .9rem;
+      transition: .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      border: 1px solid var(--accent);
+      color: var(--accent) !important;
+      padding: 8px 15px;
+      border-radius: 8px;
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 100px 0 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .8fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: .78rem;
+      border: 1px solid rgba(110,231,183,.2);
+      background: rgba(110,231,183,.06);
+      padding: 8px 13px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+
+    .availability-dot {
+      height: 7px;
+      width: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.3rem);
+      line-height: 1.07;
+      letter-spacing: -.07em;
+      margin: 16px 0 22px;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(100deg, #8ba8ff, #c4a5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 610px;
+      font-size: 1.06rem;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 21px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: .9rem;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #08101f;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(124,156,255,.2);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(124,156,255,.12), rgba(167,139,250,.04));
+      border: 1px solid rgba(124,156,255,.2);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.2);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+
+    .terminal-dots { display: flex; gap: 6px; }
+
+    .terminal-dots span {
+      height: 9px;
+      width: 9px;
+      border-radius: 50%;
+      background: #f87171;
+    }
+
+    .terminal-dots span:nth-child(2) { background: #fbbf24; }
+    .terminal-dots span:nth-child(3) { background: #6ee7b7; }
+
+    .hero-card pre {
+      font-family: var(--mono);
+      font-size: .79rem;
+      line-height: 2.2;
+      color: #b9c7dd;
+      white-space: pre-wrap;
+    }
+
+    .code-key { color: #a78bfa; }
+    .code-value { color: #6ee7b7; }
+    .code-string { color: #fbbf72; }
+
+    .hero-socials {
+      display: flex;
+      gap: 19px;
+      margin-top: 30px;
+    }
+
+    .hero-socials a {
+      color: var(--muted);
+      font-size: 1.2rem;
+      transition: .2s;
+    }
+
+    .hero-socials a:hover { color: var(--accent); }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 17px;
+      font-size: 1rem;
+    }
+
+    .about-highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 14px;
+    }
+
+    .highlight-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .highlight-item:last-child { border-bottom: 0; }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    .highlight-item span {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* Experience */
+
+    .timeline {
+      position: relative;
+      margin-left: 8px;
+      border-left: 1px solid rgba(124,156,255,.3);
+      padding-left: 32px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 38px;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -38px;
+      top: 8px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 15px rgba(124,156,255,.5);
+    }
+
+    .experience-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 25px;
+    }
+
+    .experience-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .experience-header h3 { font-size: 1.15rem; }
+
+    .experience-company {
+      color: var(--accent);
+      font-size: .92rem;
+      margin-top: 3px;
+    }
+
+    .experience-date {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: .75rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .experience-card ul {
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .experience-card li { margin: 8px 0; }
+
+    /* Projects */
+
+    .projects-section { background: rgba(255,255,255,.012); }
+
+    .project-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: .82rem;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(124,156,255,.12);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 23px;
+      transition: .25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(124,156,255,.5);
+      box-shadow: 0 15px 35px rgba(0,0,0,.16);
+    }
+
+    .project-card.hidden { display: none; }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 19px;
+    }
+
+    .project-icon {
+      height: 42px;
+      width: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(124,156,255,.12);
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .project-category {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .68rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 9px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .project-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      padding-top: 15px;
+    }
+
+    .project-tag {
+      color: #aab9d2;
+      font-family: var(--mono);
+      font-size: .68rem;
+    }
+
+    .project-link {
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .project-link:hover { color: white; }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 23px;
+      border-radius: 13px;
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      margin-bottom: 17px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .skill-card h3 i { color: var(--accent); }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tags span {
+      color: #b9c6dc;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: .77rem;
+    }
+
+    /* Education */
+
+    .education-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 13px;
+      max-width: 750px;
+    }
+
+    .education-card h3 { font-size: 1.1rem; }
+
+    .education-card .institution {
+      color: var(--accent);
+      margin: 5px 0;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .certifications {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 750px;
+    }
+
+    .certification {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .certification i {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    /* Contact */
+
+    .contact-box {
+      text-align: center;
+      padding: 55px 30px;
+      background: linear-gradient(140deg, rgba(124,156,255,.12), rgba(167,139,250,.06));
+      border: 1px solid rgba(124,156,255,.2);
+      border-radius: 18px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: -.05em;
+      margin: 12px 0;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 570px;
+      margin: 0 auto 25px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .contact-links a {
+      color: var(--muted);
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .85rem;
+      transition: .2s;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      margin-top: 70px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .footer-inner a { color: var(--accent); }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-card { max-width: 520px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .section { padding: 72px 0; }
+      .hero { min-height: auto; padding: 75px 0; }
+      .hero h1 { font-size: 3.1rem; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 22px;
+        background: #101624;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .project-grid, .skills-grid, .certifications {
+        grid-template-columns: 1fr;
+      }
+      .experience-header { flex-direction: column; }
+      .contact-box { padding: 40px 20px; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="wrap">
 
-  <nav aria-label="Main">
-    <strong>Jerin George</strong>
-    <ul>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">jerin<span>.</span>dev</a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Connect</a></li>
+      </ul>
+    </div>
   </nav>
 
   <!-- HERO -->
-  <header class="hero">
-    <div>
-      <h1>Full stack developer building Java APIs and React interfaces</h1>
-      <p class="lead">
-        I have over a year of experience shipping REST APIs and web modules for a B2B CRM platform.
-        I'm now building AI agents with Azure AI Foundry and Microsoft Copilot Studio.
-      </p>
-      <div class="actions">
-        <a href="https://github.com/Jerin43575" class="btn btn-primary" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/jerin-george-946012280" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="#contact" class="btn btn-outline">Get in touch</a>
-      </div>
-    </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
 
-    <div class="response" aria-label="Summary of Jerin George as a JSON response">
-      <div class="bar"><span>GET /developers/jerin</span><span class="status">200 OK</span></div>
-<pre>{
-  <span class="k">"name"</span>: <span class="s">"Jerin George"</span>,
-  <span class="k">"location"</span>: <span class="s">"Kottayam, Kerala"</span>,
-  <span class="k">"backend"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>,
-              <span class="s">"Micronaut"</span>],
-  <span class="k">"frontend"</span>: [<span class="s">"React.js"</span>],
-  <span class="k">"database"</span>: [<span class="s">"PostgreSQL"</span>, <span class="s">"MySQL"</span>],
-  <span class="k">"experienceYears"</span>: <span class="n">1</span>,
-  <span class="k">"currentFocus"</span>: <span class="s">"Agentic AI"</span>,
-  <span class="k">"openToWork"</span>: <span class="n">true</span>
+        <div>
+          <div class="availability">
+            <span class="availability-dot"></span>
+            OPEN TO OPPORTUNITIES
+          </div>
+
+          <div class="mono">HELLO, I'M JERIN GEORGE</div>
+
+          <h1>
+            Building useful<br />
+            <span class="gradient">digital solutions.</span>
+          </h1>
+
+          <p class="hero-description">
+            Software Developer with experience in Java backend development,
+            React applications, databases, and AI technologies.
+            I enjoy turning ideas into practical, user-friendly software
+            and continuously learning new technologies.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              Explore My Work <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+              Get In Touch <i class="fa-regular fa-paper-plane"></i>
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/Jerin43575" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/jerin-george-946012280" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin"></i>
+            </a>
+            <a href="mailto:jeringeorge778@gmail.com" aria-label="Email">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <div class="terminal-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mono">developer.json</span>
+          </div>
+
+          <pre>{
+  <span class="code-key">"name"</span>: <span class="code-string">"Jerin George"</span>,
+  <span class="code-key">"role"</span>: <span class="code-string">"Software Developer"</span>,
+  <span class="code-key">"location"</span>: <span class="code-string">"Kerala, India"</span>,
+  <span class="code-key">"languages"</span>: [
+    <span class="code-string">"Java"</span>,
+    <span class="code-string">"Python"</span>,
+    <span class="code-string">"JavaScript"</span>
+  ],
+  <span class="code-key">"frontend"</span>: [
+    <span class="code-string">"React"</span>,
+    <span class="code-string">"HTML"</span>,
+    <span class="code-string">"CSS"</span>
+  ],
+  <span class="code-key">"backend"</span>: [
+    <span class="code-string">"Spring Boot"</span>,
+    <span class="code-string">"Micronaut"</span>
+  ],
+  <span class="code-key">"databases"</span>: [
+    <span class="code-string">"PostgreSQL"</span>,
+    <span class="code-string">"MySQL"</span>
+  ],
+  <span class="code-key">"openToWork"</span>: <span class="code-value">true</span>
 }</pre>
-    </div>
-  </header>
-
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <h2>About</h2>
-    <p>
-      I'm an Electronics and Computer Engineering graduate who works across the stack:
-      designing endpoints, tuning database queries, and building the screens people use.
-      At Expeed Software I owned REST APIs in Java and connected them to React.js modules
-      used by sales and operations teams.
-    </p>
-    <p>
-      Lately I've been adding AI to that foundation, building agents with prompt engineering,
-      LLM APIs, and retrieval-augmented generation (RAG), including projects that run fully on my own machine.
-    </p>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <h2>Experience</h2>
-    <ol class="timeline">
-      <li>
-        <div class="role">
-          <h3>Agentic AI Intern</h3>
-          <span class="when">Jun 2026 – Sep 2026</span>
         </div>
-        <div class="company">WinWire Technologies</div>
-        <ul>
-          <li>Built AI agents and workflows with Azure AI Foundry and Microsoft Copilot Studio.</li>
-          <li>Used prompt engineering to make agent behavior reliable for specific tasks.</li>
-          <li>Prototyped and tested agent features against LLM APIs.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="role">
-          <h3>Associate Software Engineer</h3>
-          <span class="when">Jun 2025 – Jun 2026</span>
-        </div>
-        <div class="company">Expeed Software</div>
-        <ul>
-          <li>Developed backend services in Java (Micronaut) for the core workflows of a B2B CRM platform.</li>
-          <li>Owned REST APIs from endpoint design through integration with React.js frontends.</li>
-          <li>Built the Master and Opportunity pages in React.js, from spec to production.</li>
-          <li>Optimized PostgreSQL queries and indexes to keep the app fast as data grew.</li>
-          <li>Took part in code reviews, sprint planning, and client requirement discussions.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="role">
-          <h3>Web Development Intern</h3>
-          <span class="when">1 week</span>
-        </div>
-        <div class="company">Keltron Knowledge Centre, Kottayam</div>
-        <ul>
-          <li>Built interactive web pages with HTML, CSS, JavaScript, PHP, and MySQL.</li>
-        </ul>
-      </li>
-    </ol>
-  </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <h2>Projects</h2>
-
-    <h3 class="group-title">Full stack</h3>
-    <div class="projects">
-      <article class="project">
-        <header><h3>Assignment Tracker</h3></header>
-        <p>Task and assignment manager with a component-based React frontend, a Spring Boot backend, CRUD REST APIs on PostgreSQL, and a Dockerized backend.</p>
-        <div class="stack">Java · Spring Boot · React · PostgreSQL · Docker</div>
-        <a class="link" href="https://jerin43575.github.io/assignmentTracker/" target="_blank" rel="noopener">View live demo</a>
-      </article>
-
-      <article class="project">
-        <header>
-          <h3>Restaurant Management System</h3>
-          <span class="badge">In progress</span>
-        </header>
-        <p>Handles billing, order tracking, and menu management. The first version ran on PHP and MySQL; I'm migrating it to React and Spring Boot with PostgreSQL while keeping every feature.</p>
-        <div class="stack">React · Spring Boot · PostgreSQL · PHP · MySQL</div>
-      </article>
-    </div>
-
-    <h3 class="group-title">Agentic AI and LLMs</h3>
-    <div class="projects">
-      <article class="project">
-        <header><h3>KTU Help Desk</h3></header>
-        <p>A Q&amp;A app for KTU students. It searches university circulars with FAISS and Hugging Face embeddings, then a local Llama 3.2 model answers from the retrieved passages, which reduces made-up answers.</p>
-        <div class="stack">Python · RAG · FAISS · Llama 3.2 · Streamlit</div>
-      </article>
-
-      <article class="project">
-        <header><h3>Offline Voice Assistant</h3></header>
-        <p>A voice assistant that never calls an outside API. Whisper transcribes speech, Llama 3.2 writes the reply, and Piper speaks it, all on the local machine.</p>
-        <div class="stack">Whisper · Llama 3.2 · Piper TTS</div>
-      </article>
-    </div>
-
-    <h3 class="group-title">Automation, data, and hardware</h3>
-    <div class="projects">
-      <article class="project">
-        <header><h3>RERA Data Scraper</h3></header>
-        <p>Replaced manual data collection from Odisha RERA portals with a scraper that handles dynamic pages and pagination.</p>
-        <div class="stack">Python · Selenium</div>
-      </article>
-
-      <article class="project">
-        <header><h3>Sales Data Analysis</h3></header>
-        <p>Analyzed multi-country chocolate sales data and built interactive charts to show trends.</p>
-        <div class="stack">Python · Pandas · Matplotlib · Plotly</div>
-      </article>
-
-      <article class="project">
-        <header><h3>Automated Blood Management System</h3></header>
-        <p>An IoT inventory system that tracks blood availability in real time and shows it on a web dashboard.</p>
-        <div class="stack">Arduino · Firebase</div>
-      </article>
-
-      <article class="project">
-        <header><h3>IC Tester</h3></header>
-        <p>A hardware tester for logic gate ICs, built on a custom PCB.</p>
-        <div class="stack">Electronics · PCB design</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Languages</dt>
-      <dd><span>Java</span><span>Python</span><span>C</span><span>JavaScript (ES6+)</span></dd>
-
-      <dt>Backend</dt>
-      <dd><span>Spring Boot</span><span>Micronaut</span><span>Hibernate / JPA</span><span>REST API design</span><span>Spring Security (learning)</span></dd>
-
-      <dt>Frontend</dt>
-      <dd><span>React.js</span><span>HTML5</span><span>CSS3</span><span>PHP</span></dd>
-
-      <dt>Databases</dt>
-      <dd><span>PostgreSQL</span><span>MySQL</span><span>Firebase</span></dd>
-
-      <dt>Agentic AI and LLMs</dt>
-      <dd><span>Azure AI Foundry</span><span>Microsoft Copilot Studio</span><span>Prompt engineering</span><span>LLM APIs</span><span>RAG</span><span>Local LLM deployment</span></dd>
-
-      <dt>Testing</dt>
-      <dd><span>JUnit</span><span>Postman</span><span>Code reviews</span></dd>
-
-      <dt>Tools and DevOps</dt>
-      <dd><span>Docker</span><span>Git</span><span>GitHub Actions</span><span>IntelliJ IDEA</span><span>VS Code</span><span>DBeaver</span></dd>
-
-      <dt>Data</dt>
-      <dd><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Plotly</span><span>Selenium</span><span>Streamlit</span></dd>
-    </dl>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <h2>Education</h2>
-    <div class="edu-grid">
-      <div>
-        <h3>B.Tech, Electronics and Computer Engineering</h3>
-        <p>St. Joseph's College of Engineering and Technology, Palai</p>
-        <p class="meta">Nov 2021 – Jul 2025 · CGPA 8.13 (Distinction)</p>
       </div>
-      <div>
-        <h3>Courses</h3>
-        <ul>
-          <li>NPTEL: Fundamentals of Artificial Intelligence</li>
-          <li>NPTEL: Wheeled Mobile Robots</li>
-          <li>Udemy: Python Programming for Beginners</li>
-          <li>Udemy: Web Hacking for Beginners</li>
-        </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="mono">01 / ABOUT ME</div>
+          <h2>A little about <span class="accent">my journey.</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I'm an Electronics and Computer Engineering graduate
+              passionate about software development and technology.
+              My interests span backend development, frontend applications,
+              databases, automation, and artificial intelligence.
+            </p>
+
+            <p>
+              At Expeed Software, I worked on a B2B CRM project,
+              contributing to Java-based backend development,
+              REST API integration, and React application modules.
+            </p>
+
+            <p>
+              I also completed an internship program at WinWire
+              Technologies, where I was introduced to Agentic AI
+              technologies under the guidance of senior team members.
+            </p>
+
+            <p>
+              Outside professional experience, I enjoy building
+              independent web projects that solve everyday problems
+              and help me strengthen my development skills.
+            </p>
+          </div>
+
+          <div class="about-highlight">
+            <div class="highlight-item">
+              <strong>Java & Backend</strong>
+              <span>REST APIs, Micronaut, Spring Boot</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Frontend Development</strong>
+              <span>React, JavaScript, HTML, CSS</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Database Development</strong>
+              <span>PostgreSQL, MySQL</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Exploring AI</strong>
+              <span>Agentic AI, LLMs, RAG concepts</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="mono">02 / EXPERIENCE</div>
+          <h2>Where I've <span class="accent">worked.</span></h2>
+          <p>My professional experience and learning journey.</p>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="experience-card">
+              <div class="experience-header">
+                <div>
+                  <h3>Associate Software Engineer</h3>
+                  <div class="experience-company">Expeed Software</div>
+                </div>
+                <span class="experience-date">09 JUN 2025 — 09 JUN 2026</span>
+              </div>
+
+              <ul>
+                <li>Worked on a B2B CRM project involving backend development using Java and Micronaut.</li>
+                <li>Contributed to REST API development and integration with React.js application modules.</li>
+                <li>Worked with CRM modules including Master and Opportunity pages.</li>
+                <li>Used PostgreSQL and DBeaver for database-related development and queries.</li>
+                <li>Collaborated with team members on development tasks and project requirements.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="experience-card">
+              <div class="experience-header">
+                <div>
+                  <h3>Agentic AI Internship Program</h3>
+                  <div class="experience-company">WinWire Technologies India Pvt. Ltd.</div>
+                </div>
+                <span class="experience-date">08 JUN 2026 — 08 SEP 2026</span>
+              </div>
+
+              <ul>
+                <li>Successfully completed an internship program focused on Agentic AI technologies.</li>
+                <li>Worked under the guidance of senior team members and became acquainted with Agentic AI technologies.</li>
+                <li>Gained exposure to AI agents, prompt engineering, and LLM-based workflows.</li>
+                <li>Explored the applications of AI-driven automation and intelligent systems.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="experience-card">
+              <div class="experience-header">
+                <div>
+                  <h3>Web Development Intern</h3>
+                  <div class="experience-company">Keltron Knowledge Centre, Kottayam</div>
+                </div>
+                <span class="experience-date">1 WEEK</span>
+              </div>
+
+              <ul>
+                <li>Received introductory practical exposure to web development.</li>
+                <li>Worked with HTML, CSS, JavaScript, PHP, and MySQL fundamentals.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="mono">03 / SELECTED WORK</div>
+          <h2>Things I've <span class="accent">built.</span></h2>
+          <p>
+            A collection of personal projects, web applications,
+            productivity tools, and experiments.
+          </p>
+        </div>
+
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="business">Business & Finance</button>
+          <button class="filter-btn" data-filter="developer">Developer Tools</button>
+          <button class="filter-btn" data-filter="productivity">Productivity</button>
+          <button class="filter-btn" data-filter="food">Food & Cooking</button>
+          <button class="filter-btn" data-filter="travel">Travel</button>
+          <button class="filter-btn" data-filter="other">Other</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+
+          <!-- BUSINESS & FINANCE -->
+
+          <article class="project-card" data-category="business">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+              <span class="project-category">BUSINESS</span>
+            </div>
+            <h3>ITR Saathi</h3>
+            <p>A web application concept designed to help Indian businesses and freelancers organize their income tax preparation.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Tax & Finance</span>
+              <a class="project-link" href="https://itr-saathi.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="business">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-receipt"></i></div>
+              <span class="project-category">BUSINESS</span>
+            </div>
+            <h3>Billora</h3>
+            <p>A GST invoice generator project designed to support invoice creation for small businesses and freelancers.</p>
+            <div class="project-bottom">
+              <span class="project-tag">GST & Invoicing</span>
+              <a class="project-link" href="https://billora-gst-invoice-generator.jeringeorge4357536.workers.dev/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="business">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-store"></i></div>
+              <span class="project-category">BUSINESS</span>
+            </div>
+            <h3>Small Shop Helper</h3>
+            <p>A small-business utility project focused on helping shop owners with everyday business tasks.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Small Business</span>
+              <a class="project-link" href="https://small-shop-helper.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="business">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-calculator"></i></div>
+              <span class="project-category">FREELANCING</span>
+            </div>
+            <h3>Freelance Rate Calculator</h3>
+            <p>A calculator for estimating freelance hourly rates and project pricing based on income goals and business costs.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Pricing Tool</span>
+              <a class="project-link" href="https://freelance-calculator.jeringeorge4357536.workers.dev/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="business">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <span class="project-category">FREELANCING</span>
+            </div>
+            <h3>Freelancer Helper</h3>
+            <p>A web-based tool created to support freelancers with common work and business-related tasks.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Freelancer Tool</span>
+              <a class="project-link" href="https://freelancerhelper.jeringeorge4357536.workers.dev/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <!-- DEVELOPER TOOLS -->
+
+          <article class="project-card" data-category="developer">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-keyboard"></i></div>
+              <span class="project-category">DEVELOPER TOOLS</span>
+            </div>
+            <h3>KeyMouse Tester</h3>
+            <p>A browser-based utility for testing keyboard keys and mouse input.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Testing Utility</span>
+              <a class="project-link" href="https://keymouse-tester.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="developer">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+              <span class="project-category">REFERENCE TOOL</span>
+            </div>
+            <h3>Measurement Guide</h3>
+            <p>A web reference tool for accessing measurement-related information and conversions.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Reference Utility</span>
+              <a class="project-link" href="https://measurement-guide.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="developer">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-book-open"></i></div>
+              <span class="project-category">REFERENCE TOOL</span>
+            </div>
+            <h3>Tiny Workshop Encyclopedia</h3>
+            <p>A compact web-based encyclopedia and reference project.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Knowledge Tool</span>
+              <a class="project-link" href="https://tiny-workshop-encyclopedia.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <!-- PRODUCTIVITY -->
+
+          <article class="project-card" data-category="productivity">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <span class="project-category">STUDENT TOOLS</span>
+            </div>
+            <h3>Student Super Tool</h3>
+            <p>A student-focused collection of online utilities for everyday academic tasks.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Student Utility</span>
+              <a class="project-link" href="https://student-super-tool.jeringeorge4357536.workers.dev/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="productivity">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-list-check"></i></div>
+              <span class="project-category">PRODUCTIVITY</span>
+            </div>
+            <h3>Student Productivity Hub</h3>
+            <p>A student productivity project focused on organizing study-related activities.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Productivity</span>
+              <a class="project-link" href="https://student-productivity-hub-ebon.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="productivity">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-calendar-check"></i></div>
+              <span class="project-category">PRODUCTIVITY</span>
+            </div>
+            <h3>Assignment Tracker</h3>
+            <p>A web application for organizing and tracking assignments and academic tasks.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Task Management</span>
+              <a class="project-link" href="https://jerin43575.github.io/assignmentTracker/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <!-- FOOD & COOKING -->
+
+          <article class="project-card" data-category="food">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-utensils"></i></div>
+              <span class="project-category">FOOD</span>
+            </div>
+            <h3>Cooking Companion</h3>
+            <p>A cooking-focused web application designed to assist users with kitchen-related tasks.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Cooking</span>
+              <a class="project-link" href="https://cooking-companion-gamma.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="food">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+              <span class="project-category">FOOD</span>
+            </div>
+            <h3>Cooking Measurement Guide</h3>
+            <p>A kitchen reference tool for cooking measurements and ingredient quantities.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Kitchen Utility</span>
+              <a class="project-link" href="https://cooking-measurement-guide.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="food">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-carrot"></i></div>
+              <span class="project-category">FOOD</span>
+            </div>
+            <h3>Ingredient Swap Guide</h3>
+            <p>A cooking reference project for finding alternative ingredients and substitutions.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Ingredient Guide</span>
+              <a class="project-link" href="https://incredientswapguide.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="food">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+              <span class="project-category">FOOD</span>
+            </div>
+            <h3>Recipe Rescue Lab</h3>
+            <p>A cooking-related project designed to help users work through recipe challenges.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Recipe Utility</span>
+              <a class="project-link" href="https://recipe-rescue-lab.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <!-- TRAVEL -->
+
+          <article class="project-card" data-category="travel">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+              <span class="project-category">TRAVEL</span>
+            </div>
+            <h3>Kerala Trip Planner</h3>
+            <p>A travel planning web project focused on exploring and planning trips around Kerala.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Travel Planning</span>
+              <a class="project-link" href="https://kerala-trip-planner-lac.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <!-- OTHER -->
+
+          <article class="project-card" data-category="other">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-shirt"></i></div>
+              <span class="project-category">UTILITY</span>
+            </div>
+            <h3>Fabric Fix</h3>
+            <p>A web project focused on fabric-related information and practical guidance.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Fabric Utility</span>
+              <a class="project-link" href="https://fabricfix-source.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="other">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-leaf"></i></div>
+              <span class="project-category">SUSTAINABILITY</span>
+            </div>
+            <h3>Grow by Climate</h3>
+            <p>A web project exploring climate-conscious growing and sustainability.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Sustainability</span>
+              <a class="project-link" href="https://growbyclimate.jeringeorge4357536.workers.dev/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="other">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-bolt"></i></div>
+              <span class="project-category">SUSTAINABILITY</span>
+            </div>
+            <h3>WattWise</h3>
+            <p>A web project focused on electricity and energy-related information.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Energy Utility</span>
+              <a class="project-link" href="https://watt-wise-flame.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="other">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-people-group"></i></div>
+              <span class="project-category">COMMUNITY</span>
+            </div>
+            <h3>LocalMake</h3>
+            <p>A web project exploring local makers and community-oriented solutions.</p>
+            <div class="project-bottom">
+              <span class="project-tag">Community Project</span>
+              <a class="project-link" href="https://localmake-mvp.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="mono">04 / TECHNICAL SKILLS</div>
+          <h2>My development <span class="accent">toolkit.</span></h2>
+          <p>Technologies and tools I've worked with or explored.</p>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <h3><i class="fa-solid fa-code"></i> Programming Languages</h3>
+            <div class="skill-tags">
+              <span>Java</span>
+              <span>Python</span>
+              <span>JavaScript</span>
+              <span>C</span>
+              <span>PHP</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3><i class="fa-solid fa-server"></i> Backend Development</h3>
+            <div class="skill-tags">
+              <span>Spring Boot</span>
+              <span>Micronaut</span>
+              <span>Hibernate / JPA</span>
+              <span>REST APIs</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3><i class="fa-solid fa-display"></i> Frontend Development</h3>
+            <div class="skill-tags">
+              <span>React</span>
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3><i class="fa-solid fa-database"></i> Databases</h3>
+            <div class="skill-tags">
+              <span>PostgreSQL</span>
+              <span>MySQL</span>
+              <span>Firebase</span>
+              <span>DBeaver</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3><i class="fa-solid fa-robot"></i> AI Technologies</h3>
+            <div class="skill-tags">
+              <span>Agentic AI Concepts</span>
+              <span>Prompt Engineering</span>
+              <span>LLM APIs</span>
+              <span>RAG Concepts</span>
+              <span>Azure AI Foundry</span>
+              <span>Copilot Studio</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools & Libraries</h3>
+            <div class="skill-tags">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>Postman</span>
+              <span>IntelliJ IDEA</span>
+              <span>VS Code</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Plotly</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-heading">
+          <div class="mono">05 / EDUCATION</div>
+          <h2>Academic <span class="accent">background.</span></h2>
+        </div>
+
+        <div class="education-card">
+          <h3>B.Tech — Electronics and Computer Engineering</h3>
+          <div class="institution">St. Joseph's College of Engineering and Technology, Palai</div>
+          <p>November 2021 – July 2025</p>
+          <p>CGPA: 8.13 | First Class with Distinction</p>
+        </div>
+
+        <div class="certifications">
+          <div class="certification">
+            <i class="fa-solid fa-certificate"></i>
+            Python Programming for Beginners — Udemy
+          </div>
+          <div class="certification">
+            <i class="fa-solid fa-certificate"></i>
+            AI Fundamentals — NPTEL
+          </div>
+          <div class="certification">
+            <i class="fa-solid fa-certificate"></i>
+            Wheeled Mobile Robots — NPTEL
+          </div>
+          <div class="certification">
+            <i class="fa-solid fa-certificate"></i>
+            Web Hacking for Beginners — Udemy
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="mono">06 / CONTACT</div>
+          <h2>Let's build something <span class="accent">together.</span></h2>
+          <p>
+            I'm open to software development opportunities,
+            internships, freelance projects, and collaborations.
+            Have an idea or an opportunity? Let's talk.
+          </p>
+
+          <a href="mailto:jeringeorge778@gmail.com" class="btn btn-primary">
+            <i class="fa-regular fa-envelope"></i> Send Me an Email
+          </a>
+
+          <div class="contact-links">
+            <a href="https://github.com/Jerin43575" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/jerin-george-946012280" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="tel:+916282284165">
+              <i class="fa-solid fa-phone"></i> +91 6282284165
+            </a>
+            <a href="mailto:jeringeorge778@gmail.com">
+              <i class="fa-solid fa-at"></i> Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Jerin George. All rights reserved.</span>
+      <span>Designed & built with <a href="#home">care and code.</a></span>
     </div>
-  </section>
+  </footer>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <h2>Contact</h2>
-    <p class="note">I'm looking for full stack and backend developer roles. Email is the quickest way to reach me.</p>
-    <ul>
-      <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:jeringeorge778@gmail.com">jeringeorge778@gmail.com</a></li>
-      <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+916282284165">+91 6282284165</a></li>
-      <li><i class="fab fa-github" aria-hidden="true"></i><a href="https://github.com/Jerin43575" target="_blank" rel="noopener">github.com/Jerin43575</a></li>
-      <li><i class="fab fa-linkedin" aria-hidden="true"></i><a href="https://www.linkedin.com/in/jerin-george-946012280" target="_blank" rel="noopener">linkedin.com/in/jerin-george-946012280</a></li>
-      <li><i class="fas fa-location-dot" aria-hidden="true"></i>Kottayam, Kerala, India</li>
-    </ul>
-  </section>
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
 
-  <footer>© 2026 Jerin George</footer>
-</div>
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+
+      const icon = menuBtn.querySelector("i");
+      icon.classList.toggle("fa-bars");
+      icon.classList.toggle("fa-xmark");
+    });
+
+    // Close mobile menu after clicking a link
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        const icon = menuBtn.querySelector("i");
+        icon.classList.add("fa-bars");
+        icon.classList.remove("fa-xmark");
+      });
+    });
+
+    // Project category filtering
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const selected = button.dataset.filter;
+
+        projectCards.forEach(card => {
+          const category = card.dataset.category;
+          const show = selected === "all" || category === selected;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+
+    // Automatic footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
